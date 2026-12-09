@@ -112,7 +112,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
   {
     time: "9:30 - 10:00 AM",
     event: [{ content: "Opening Ceremony", bold: true }],
-    location: "To be Announced",
+    location: "Tech L211",
     remote_location: "zoom link", // TODO: add zoom link here when it's determined
   },
 
@@ -130,7 +130,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
       },
       // { content: " from Tomate Fresh Kitchen" },
     ],
-    location: "To be Announced",
+    location: "Tech L211",
   },
 
   {
@@ -142,7 +142,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
       },
       // { content: " from Papa John's Pizza" },
     ],
-    location: "To be Announced",
+    location: "Tech L211",
   },
 
   {
@@ -166,7 +166,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
         // href: "/guide/judging-and-awards/how-judging-works#round-1---initial-judging",
       },
     ],
-    location: "To be Announced",
+    location: "Tech M164",
   },
   {
     time: "8:30 - 9:30 PM",
@@ -176,7 +176,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
         // href: "/guide/judging-and-awards/how-judging-works#round-2---live-presentations",
       },
     ],
-    location: "To be Announced",
+    location: "Tech L211",
   },
   {
     time: "9:30 - 10:00 PM",
@@ -187,7 +187,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
         // href: ""
       },
     ],
-    location: "To be Announced",
+    location: "Tech L211",
   },
 ];
 

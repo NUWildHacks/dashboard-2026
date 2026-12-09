@@ -2,7 +2,6 @@ import { EVENT_NAME_YEAR } from "@/constants";
 
 import type { CalendarEvent } from "../_components/calendar-utils";
 
-// TODO: update event rooms
 export const scheduleEvents: CalendarEvent[] = [
   // {
   //   title: "DISC X WildHacks Git/GitHub Workshop",
@@ -66,15 +65,6 @@ export const scheduleEvents: CalendarEvent[] = [
   //   zoom: "https://northwestern.zoom.us/j/93439784644",
   // },
   // {
-  //   title: "Check-In",
-  //   description:
-  //     "Check-in for WildHacks 2026. Have your student ID and WildHacker Code ready.",
-  //   start: new Date("2026-04-11T08:30:00-05:00"),
-  //   end: new Date("2026-04-11T10:00:00-05:00"),
-  //   location: "Front of LR2",
-  //   url: "/guide/logistics/checking-in",
-  // },
-  // {
   //   title: "Sponsor Fair — IMC + MLH",
   //   description:
   //     "Meet with sponsors and learn about opportunities",
@@ -99,12 +89,33 @@ export const scheduleEvents: CalendarEvent[] = [
   //   location: "Tech L170",
   // },
 
+  // TODO: update check in location once it is finalized
+  {
+    title: "Check-In",
+    description:
+      "Check-in for WildHacks 2027. Have your student ID and WildHacker Code ready.",
+    start: new Date("2027-01-16T09:00:00-06:00"),
+    end: new Date("2027-01-16T10:00:00-06:00"),
+    location: "To be Announced",
+    url: "/guide/logistics/checking-in",
+  },
+
+  // TODO: update breakfast provider, update location to be same as check-in
+  {
+    title: "Breakfast Bagels",
+    description: "Saturday breakfast provided by someone",
+    start: new Date("2027-01-16T09:00:00-06:00"),
+    end: new Date("2027-01-16T10:00:00-06:00"),
+    location: "To be Announced",
+    url: "/guide/logistics/food-and-drinks",
+  },
+
   {
     title: "Opening Ceremony",
     description: `${EVENT_NAME_YEAR} Opening Ceremony`,
     start: new Date("2027-01-16T09:30:00-06:00"),
     end: new Date("2027-01-16T10:00:00-06:00"),
-    location: "To be Announced",
+    location: "Tech L211",
   },
 
   {
@@ -112,7 +123,6 @@ export const scheduleEvents: CalendarEvent[] = [
     description: "The hackathon officially begins!",
     start: new Date("2027-01-16T10:00:00-06:00"),
     end: new Date("2027-01-16T10:00:00-06:00"),
-    location: "To be Announced",
   },
 
   {
@@ -124,23 +134,23 @@ export const scheduleEvents: CalendarEvent[] = [
     location: "To be Announced",
   },
 
-  // TODO: update lunch provider and spot, update url
+  // TODO: update lunch provider and spot
   {
     title: "Lunch",
     description: "Saturday lunch provided by someone",
     start: new Date("2027-01-16T12:30:00-06:00"),
     end: new Date("2027-01-16T01:00:00-06:00"),
-    location: "To be Announced",
+    location: "Tech L211",
     url: "/guide/logistics/food-and-drinks",
   },
 
-  // TODO: update dinner provider and spot, update url
+  // TODO: update dinner provider
   {
-    title: "Dinner",
-    description: "Saturday dinner provided by someone",
+    title: "Pizza Dinner",
+    description: "Saturday dinner provided from someone",
     start: new Date("2027-01-16T18:00:00-06:00"),
     end: new Date("2027-01-16T18:30:00-06:00"),
-    location: "To be Announced",
+    location: "Tech L211",
     url: "/guide/logistics/food-and-drinks",
   },
 
@@ -150,16 +160,17 @@ export const scheduleEvents: CalendarEvent[] = [
     description: "Initial judging round for awards",
     start: new Date("2027-01-16T19:00:00-06:00"),
     end: new Date("2027-01-16T20:15:00-06:00"),
-    location: "To be Announced",
+    location: "Tech M164",
     url: "/guide/judging-and-awards/how-judging-works#round-1---initial-judging",
   },
 
+  // TODO: double check url
   {
     title: "Finalist Presentations",
     description: "Live presentations for final judging",
     start: new Date("2027-01-16T20:30:00-06:00"),
     end: new Date("2027-01-16T21:30:00-06:00"),
-    location: "To Be Announced Per Team",
+    location: "Tech L211",
     url: "/guide/judging-and-awards/how-judging-works#round-2---live-presentations",
   },
 
@@ -169,7 +180,7 @@ export const scheduleEvents: CalendarEvent[] = [
       "WildHacks 2027 Closing Ceremony and Awards",
     start: new Date("2027-01-16T21:30:00-06:00"),
     end: new Date("2027-01-16T22:00:00-06:00"),
-    location: "To be Announced",
+    location: "Tech L211",
   },
 
   // {

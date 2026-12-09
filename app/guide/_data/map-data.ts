@@ -13,34 +13,33 @@ const text = (content: string): InlineSegment[] => [
   { content },
 ];
 
-// TODO: update Saturday spaces with the actual rooms
 export const saturdaySpaces: MapRow[] = [
   {
-    name: text("To be Announced"),
+    name: text("Opening Ceremony"),
     location: [
       {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=Lr2&room-floor=1&room-id=789&room-ingress=",
+        content: "Tech L211",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L211&room-floor=2&room-id=792&room-ingress=",
       },
     ],
     description: "Opening Ceremony",
-    capacity: "0",
+    capacity: "168",
     notes: "Main stage room for opening ceremony.",
   },
 
-  {
-    name: text("To be Announced"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M113&room-floor=1&room-id=863&room-ingress=",
-      },
-    ],
-    description: "Overflow room for Opening Ceremony",
-    capacity: "0",
-    notes:
-      "Ensure you arrive early to Opening Ceremony to claim a spot in the main room.",
-  },
+  // {
+  //   name: text("To be Announced"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M113&room-floor=1&room-id=863&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Overflow room for Opening Ceremony",
+  //   capacity: "0",
+  //   notes:
+  //     "Ensure you arrive early to Opening Ceremony to claim a spot in the main room.",
+  // },
 
   // {
   //   name: text("Sponsor Fair — Claude + Redbull"),
@@ -71,19 +70,19 @@ export const saturdaySpaces: MapRow[] = [
     name: text("Meals"),
     location: [
       {
-        content: "To be Announced",
-        // href: ""
+        content: "Tech L211",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L211&room-floor=2&room-id=792&room-ingress=",
       },
     ],
-    description: "Meal Distribution",
+    description: "Meal Distribution and Consumption",
   },
 
   {
     name: text("Help Desk / WildSnacks"),
     location: [
       {
-        content: "To be Announced",
-        // href: ""
+        content: "Tech A110",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=A110&room-floor=1&room-id=3&room-ingress=",
       },
     ],
     description: "Help Desk and Snacks",
@@ -95,266 +94,266 @@ export const saturdaySpaces: MapRow[] = [
     name: text("General Collaboration"),
     location: [
       {
-        content: "To be Announced",
-        // href: "",
+        content: "Tech L361",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L361&room-floor=3&room-id=829&room-ingress=",
       },
     ],
     description: "Collaboration Space",
-    notes: "Open collaboration zone.",
-    capacity: "0",
+    // notes: "Open collaboration zone.",
+    capacity: "98",
   },
 
   {
     name: text("Collaboration 1"),
     location: [
       {
-        content: "To be Announced",
-        // href: ""
+        content: "Tech M152",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M152&room-floor=1&room-id=872&room-ingress=",
       },
     ],
     description: "Collaboration Space",
-    // capacity: "0",
+    capacity: "56",
   },
 
   {
     name: text("Collaboration 2"),
     location: [
       {
-        content: "To be Announced",
-        // href: ""
+        content: "Tech M164",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M164&room-floor=1&room-id=874&room-ingress=",
       },
     ],
     description: "Collaboration Space",
-    // capacity: "0",
+    capacity: "56",
   },
 
-  {
-    name: text("Collaboration 3"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: ""
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 3"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: ""
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  //
-  // TECH: GROUND FLOOR
-  //
-  {
-    name: text("Collaboration 4"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG52&room-floor=0&room-id=850&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // //
+  // // TECH: GROUND FLOOR
+  // //
+  // {
+  //   name: text("Collaboration 4"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG52&room-floor=0&room-id=850&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 5"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG62&room-floor=0&room-id=853&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 5"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG62&room-floor=0&room-id=853&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 6"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG66&room-floor=0&room-id=855&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 6"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG66&room-floor=0&room-id=855&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 7"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG68&room-floor=0&room-id=850&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 7"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG68&room-floor=0&room-id=850&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 8"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG72&room-floor=0&room-id=857&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 8"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=LG72&room-floor=0&room-id=857&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 9"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=MG28&room-floor=0&room-id=971&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 9"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=MG28&room-floor=0&room-id=971&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  //
-  // TECH: FIRST FLOOR
-  //
-  {
-    name: text("Collaboration 10"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M128&room-floor=1&room-id=867&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // //
+  // // TECH: FIRST FLOOR
+  // //
+  // {
+  //   name: text("Collaboration 10"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M128&room-floor=1&room-id=867&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 11"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M120&room-floor=1&room-id=867&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 11"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M120&room-floor=1&room-id=867&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 12"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M166&room-floor=1&room-id=876&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 12"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M166&room-floor=1&room-id=876&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 13"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M177&room-floor=1&room-id=877&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 13"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M177&room-floor=1&room-id=877&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 14"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L158&room-floor=1&room-id=785&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 14"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L158&room-floor=1&room-id=785&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  //
-  // TECH: SECOND FLOOR
-  //
-  {
-    name: text("Collaboration 15"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=F280&room-floor=2&room-id=1107&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // //
+  // // TECH: SECOND FLOOR
+  // //
+  // {
+  //   name: text("Collaboration 15"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=F280&room-floor=2&room-id=1107&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 16"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=F281&room-floor=2&room-id=1108&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 16"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=F281&room-floor=2&room-id=1108&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 17"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L211&room-floor=2&room-id=792&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 17"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L211&room-floor=2&room-id=792&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 18"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L221&room-floor=2&room-id=796&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 18"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L221&room-floor=2&room-id=796&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  {
-    name: text("Collaboration 19"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L251&room-floor=2&room-id=800&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // {
+  //   name: text("Collaboration 19"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L251&room-floor=2&room-id=800&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 
-  //
-  // TECH: THIRD FLOOR
-  //
-  {
-    name: text("Collaboration 20"),
-    location: [
-      {
-        content: "To be Announced",
-        // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M338&room-floor=3&room-id=933&room-ingress=",
-      },
-    ],
-    description: "Collaboration Space",
-    capacity: "0",
-  },
+  // //
+  // // TECH: THIRD FLOOR
+  // //
+  // {
+  //   name: text("Collaboration 20"),
+  //   location: [
+  //     {
+  //       content: "To be Announced",
+  //       // href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=M338&room-floor=3&room-id=933&room-ingress=",
+  //     },
+  //   ],
+  //   description: "Collaboration Space",
+  //   capacity: "0",
+  // },
 ];
 
 // no Sunday spaces
