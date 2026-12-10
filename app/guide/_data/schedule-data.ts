@@ -89,24 +89,23 @@ export const scheduleEvents: CalendarEvent[] = [
   //   location: "Tech L170",
   // },
 
-  // TODO: update check in location once it is finalized
   {
     title: "Check-In",
     description:
       "Check-in for WildHacks 2027. Have your student ID and WildHacker Code ready.",
     start: new Date("2027-01-16T09:00:00-06:00"),
     end: new Date("2027-01-16T10:00:00-06:00"),
-    location: "To be Announced",
+    location: "Tech L211",
     url: "/guide/logistics/checking-in",
   },
 
-  // TODO: update breakfast provider, update location to be same as check-in
   {
-    title: "Breakfast Bagels",
-    description: "Saturday breakfast provided by someone",
+    title: "Breakfast Bagels from Einstein Bros",
+    description:
+      "Saturday breakfast provided by Einstein Bros",
     start: new Date("2027-01-16T09:00:00-06:00"),
     end: new Date("2027-01-16T10:00:00-06:00"),
-    location: "To be Announced",
+    location: "Tech L211",
     url: "/guide/logistics/food-and-drinks",
   },
 
@@ -134,20 +133,19 @@ export const scheduleEvents: CalendarEvent[] = [
     location: "To be Announced",
   },
 
-  // TODO: update lunch provider and spot
   {
-    title: "Lunch",
-    description: "Saturday lunch provided by someone",
+    title: "Lunch from Tomate Fresh Kitchen",
+    description:
+      "Saturday lunch provided by Tomate Fresh Kitchen",
     start: new Date("2027-01-16T12:30:00-06:00"),
     end: new Date("2027-01-16T01:00:00-06:00"),
     location: "Tech L211",
     url: "/guide/logistics/food-and-drinks",
   },
 
-  // TODO: update dinner provider
   {
-    title: "Pizza Dinner",
-    description: "Saturday dinner provided from someone",
+    title: "Pizza Dinner from Papa John's",
+    description: "Saturday dinner provided by Papa John's",
     start: new Date("2027-01-16T18:00:00-06:00"),
     end: new Date("2027-01-16T18:30:00-06:00"),
     location: "Tech L211",

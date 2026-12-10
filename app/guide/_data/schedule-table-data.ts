@@ -106,19 +106,29 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
         href: "/guide/logistics/checking-in",
       },
     ],
-    location: "To be Announced",
+    location: "Tech L211",
   },
 
   {
     time: "9:30 - 10:00 AM",
-    event: [{ content: "Opening Ceremony", bold: true }],
+    event: [
+      {
+        content: "Opening Ceremony",
+        bold: true,
+      },
+    ],
     location: "Tech L211",
     remote_location: "zoom link", // TODO: add zoom link here when it's determined
   },
 
   {
     time: "10:00 AM",
-    event: [{ content: "Hacking Starts", bold: true }],
+    event: [
+      {
+        content: "Hacking Starts",
+        bold: true,
+      },
+    ],
   },
 
   {

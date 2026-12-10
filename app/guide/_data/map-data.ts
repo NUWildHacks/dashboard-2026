@@ -94,17 +94,29 @@ export const saturdaySpaces: MapRow[] = [
     name: text("General Collaboration"),
     location: [
       {
+        content: "Tech L211",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L211&room-floor=2&room-id=792&room-ingress=",
+      },
+    ],
+    description: "Collaboration Space",
+    // notes: "Open collaboration zone.",
+    capacity: "168",
+  },
+
+  {
+    name: text("Collaboration 1"),
+    location: [
+      {
         content: "Tech L361",
         href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L361&room-floor=3&room-id=829&room-ingress=",
       },
     ],
     description: "Collaboration Space",
-    // notes: "Open collaboration zone.",
     capacity: "98",
   },
 
   {
-    name: text("Collaboration 1"),
+    name: text("Collaboration 2"),
     location: [
       {
         content: "Tech M152",
@@ -116,7 +128,7 @@ export const saturdaySpaces: MapRow[] = [
   },
 
   {
-    name: text("Collaboration 2"),
+    name: text("Collaboration 3"),
     location: [
       {
         content: "Tech M164",
