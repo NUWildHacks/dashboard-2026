@@ -24,6 +24,8 @@ export const RACES = races;
 export const DIETARY_RESTRICTIONS = dietaryRestrictions;
 
 export const OTHER_MODALITY = "Other" as const;
+// The "Other" entry in data/schools.json, for participants whose school is not listed.
+export const OTHER_SCHOOL = "Other" as const;
 export const IN_PERSON_MODALITY = "In-Person" as const;
 export const REMOTE_MODALITY = "Remote" as const;
 export const MODALITIES = [

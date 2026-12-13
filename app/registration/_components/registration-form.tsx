@@ -47,6 +47,7 @@ import {
   LEVELS_OF_STUDY,
   RACES,
   ROOT_PATH,
+  OTHER_SCHOOL,
   SCHOOLS,
   TSHIRT_SIZES,
 } from "@/constants";
@@ -317,6 +318,11 @@ const RegistrationForm = ({
                         field={field}
                         fieldState={fieldState}
                         options={SCHOOLS}
+                        pinnedOption={{
+                          value: OTHER_SCHOOL,
+                          label:
+                            "My school is not listed (Other)",
+                        }}
                         placeholder="Select your school"
                         searchPlaceholder="Search schools..."
                         emptyText="No school found."
