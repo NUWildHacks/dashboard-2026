@@ -1,8 +1,12 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
-import { ChevronUp, ChevronDown, MoreHorizontal } from "lucide-react";
+import type {
+  ColumnDef,
+  SortingFn,
+} from "@tanstack/react-table";
+import { MoreHorizontal } from "lucide-react";
 
+import DataTableColumnHeader from "@/components/data-table-column-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -14,10 +18,34 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { JUDGE, JUDGE_AND_MENTOR, PARTICIPANT } from "@/constants";
+import {
+  JUDGE,
+  JUDGE_AND_MENTOR,
+  PARTICIPANT,
+  TSHIRT_SIZES,
+  WAITLISTED,
+} from "@/constants";
 import { UseConfirmDeleteDialogReturn } from "@/hooks";
-import { getDateFromMilliseconds, getTimeFromMilliseconds } from "@/lib";
+import {
+  getDateFromMilliseconds,
+  getTimeFromMilliseconds,
+} from "@/lib";
 import type { User } from "@/types";
+
+import {
+  NO_DIETARY_RESTRICTION,
+  NO_OTHER_DIETARY_RESTRICTION_VALUES,
+  USERS_COLUMN_LABELS,
+} from "../constants";
+
+/** Sort T-shirt sizes from smallest to largest (the order in `TSHIRT_SIZES`). */
+const sortByTShirtSize: SortingFn<User> = (
+  rowA,
+  rowB,
+  columnId
+) =>
+  TSHIRT_SIZES.indexOf(rowA.getValue<string>(columnId)) -
+  TSHIRT_SIZES.indexOf(rowB.getValue<string>(columnId));
 
 /**
  * Get users table columns based on role.
@@ -40,15 +68,23 @@ export const getUsersColumns = (
       id: "select",
       header: ({ table }) => (
         <Checkbox
-          checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() &&
+              "indeterminate")
+          }
+          onCheckedChange={(value) =>
+            table.toggleAllPageRowsSelected(!!value)
+          }
           aria-label="Select all"
         />
       ),
       cell: ({ row }) => (
         <Checkbox
           checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
+          onCheckedChange={(value) =>
+            row.toggleSelected(!!value)
+          }
           aria-label="Select row"
         />
       ),
@@ -57,96 +93,172 @@ export const getUsersColumns = (
     },
     {
       accessorKey: "first_name",
-      header: ({ column }) => {
+      sortingFn: "alphanumeric",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.first_name}
+        />
+      ),
+      cell: ({ row }) => {
         return (
-          <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
-            First Name
-            {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
-          </Button>
+          <div className="text-left text-muted-foreground">
+            {row.original.first_name}
+          </div>
         );
       },
-      cell: ({ row }) => {
-        return <div className="text-left text-muted-foreground">{row.original.first_name}</div>;
-      },
-      enableHiding: false,
     },
     {
       accessorKey: "last_name",
-      header: ({ column }) => {
+      sortingFn: "alphanumeric",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.last_name}
+        />
+      ),
+      cell: ({ row }) => {
         return (
-          <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
-            Last Name
-            {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
-          </Button>
+          <div className="text-left text-muted-foreground">
+            {row.original.last_name}
+          </div>
         );
       },
-      cell: ({ row }) => {
-        return <div className="text-left text-muted-foreground">{row.original.last_name}</div>;
-      },
-      enableHiding: false,
     },
     {
       accessorKey: "email",
-      header: "Email",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.email}
+        />
+      ),
+      sortingFn: "alphanumeric",
       cell: ({ row }) => {
-        return <div className="text-left text-muted-foreground">{row.original.email}</div>;
+        return (
+          <div className="text-left text-muted-foreground">
+            {row.original.email}
+          </div>
+        );
       },
-      enableHiding: false,
     },
   ];
 
   const roleSpecificColumns: ColumnDef<User>[] = [];
   const roleSpecificMetadataColumns: ColumnDef<User>[] = [];
 
-  if (role === PARTICIPANT) {
+  if (role === PARTICIPANT || role === WAITLISTED) {
     roleSpecificColumns.push({
-      accessorKey: "github_username",
-      header: "GitHub Username",
+      id: "github_username",
+      // Empty usernames sort as undefined, so they stay at the end.
+      accessorFn: (user) =>
+        ("github_username" in user &&
+          user.github_username) ||
+        undefined,
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.github_username}
+        />
+      ),
+      sortingFn: "alphanumeric",
+      sortUndefined: "last",
       cell: ({ row }) => {
         const user = row.original;
-        if (user.role === PARTICIPANT) {
-          return <div className="text-left text-muted-foreground">{user.github_username || "None"}</div>;
+        if (
+          user.role === PARTICIPANT ||
+          user.role === WAITLISTED
+        ) {
+          return (
+            <div className="text-left text-muted-foreground">
+              {user.github_username || "None"}
+            </div>
+          );
         }
         return null;
       },
-      enableHiding: false,
     });
   } else if (role === JUDGE || role === JUDGE_AND_MENTOR) {
     roleSpecificColumns.push(
       {
         accessorKey: "affiliated_company",
-        header: "Affiliated Company",
+        header: ({ column }) => (
+          <DataTableColumnHeader
+            column={column}
+            title={USERS_COLUMN_LABELS.affiliated_company}
+          />
+        ),
+        sortingFn: "alphanumeric",
         cell: ({ row }) => {
           const user = row.original;
-          if (user.role === JUDGE || user.role === JUDGE_AND_MENTOR) {
-            return <div className="text-left text-muted-foreground">{user.affiliated_company}</div>;
+          if (
+            user.role === JUDGE ||
+            user.role === JUDGE_AND_MENTOR
+          ) {
+            return (
+              <div className="text-left text-muted-foreground">
+                {user.affiliated_company}
+              </div>
+            );
           }
           return null;
         },
-        enableHiding: false,
       },
       {
         accessorKey: "modality",
-        header: "Modality",
+        header: ({ column }) => (
+          <DataTableColumnHeader
+            column={column}
+            title={USERS_COLUMN_LABELS.modality}
+          />
+        ),
+        sortingFn: "alphanumeric",
         cell: ({ row }) => {
           const user = row.original;
-          if (user.role === JUDGE || user.role === JUDGE_AND_MENTOR) {
-            return <Badge variant="secondary">{user.modality}</Badge>;
+          if (
+            user.role === JUDGE ||
+            user.role === JUDGE_AND_MENTOR
+          ) {
+            return (
+              <Badge variant="secondary">
+                {user.modality}
+              </Badge>
+            );
           }
           return null;
         },
-        enableHiding: false,
       },
       ...(role === JUDGE_AND_MENTOR
         ? [
             {
-              accessorKey: "mentoring_timeslot",
-              header: "Mentoring Timeslot",
-              cell: ({ row }: { row: { original: User } }) => {
+              id: "mentoring_timeslot",
+              // No timeslot sorts as undefined, so it stays at the end.
+              accessorFn: (user: User) =>
+                ("mentoring_timeslot" in user &&
+                  user.mentoring_timeslot) ||
+                undefined,
+              header: ({ column }) => (
+                <DataTableColumnHeader
+                  column={column}
+                  title={
+                    USERS_COLUMN_LABELS.mentoring_timeslot
+                  }
+                />
+              ),
+              sortingFn: "alphanumeric",
+              sortUndefined: "last",
+              cell: ({
+                row,
+              }: {
+                row: { original: User };
+              }) => {
                 const user = row.original;
                 if (user.role === JUDGE_AND_MENTOR) {
                   return (
-                    <div className="text-left text-muted-foreground">{user.mentoring_timeslot ?? "Not selected"}</div>
+                    <div className="text-left text-muted-foreground">
+                      {user.mentoring_timeslot ??
+                        "Not selected"}
+                    </div>
                   );
                 }
                 return null;
@@ -157,18 +269,23 @@ export const getUsersColumns = (
     );
 
     roleSpecificMetadataColumns.push({
-      accessorKey: "updated_at",
-      header: ({ column }) => {
-        return (
-          <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
-            Onboarded
-            {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
-          </Button>
-        );
-      },
+      id: "onboarded",
+      // Sort by the Yes/No value that the cell shows: No = 0, Yes = 1.
+      accessorFn: (user) =>
+        "onboarded" in user && user.onboarded ? 1 : 0,
+      sortingFn: "basic",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.onboarded}
+        />
+      ),
       cell: ({ row }) => {
         const user = row.original;
-        if (user.role === JUDGE || user.role === JUDGE_AND_MENTOR) {
+        if (
+          user.role === JUDGE ||
+          user.role === JUDGE_AND_MENTOR
+        ) {
           if (user.onboarded) {
             return (
               <Badge
@@ -193,58 +310,109 @@ export const getUsersColumns = (
           <div className="text-left text-muted-foreground">{`${getDateFromMilliseconds(row.original.updated_at)}, ${getTimeFromMilliseconds(row.original.updated_at)}`}</div>
         );
       },
-      enableHiding: false,
     });
   }
 
   const eventPlanningColumns: ColumnDef<User>[] = [
     {
-      accessorKey: "dietary_restrictions",
-      header: "Dietary Restrictions",
+      id: "dietary_restrictions",
+      // Sort without the "None" option. A user with no other option sorts as undefined, so
+      // the user stays at the end.
+      accessorFn: (user) => {
+        const restrictions =
+          user.dietary_restrictions.filter(
+            (restriction) =>
+              restriction !== NO_DIETARY_RESTRICTION
+          );
+        return restrictions.length > 0
+          ? restrictions.join(", ")
+          : undefined;
+      },
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.dietary_restrictions}
+        />
+      ),
+      sortingFn: "alphanumeric",
+      sortUndefined: "last",
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
-            {row.original.dietary_restrictions.length > 0 ? row.original.dietary_restrictions.join(", ") : "None"}
+            {row.original.dietary_restrictions.length > 0
+              ? row.original.dietary_restrictions.join(", ")
+              : "None"}
           </div>
         );
       },
     },
     {
-      accessorKey: "other_dietary_restrictions",
-      header: "Other Dietary Restrictions",
+      id: "other_dietary_restrictions",
+      // A blank box or a typed "None", "N/A", or "NA" sorts as undefined, so the user stays
+      // at the end.
+      accessorFn: (user) => {
+        const value =
+          user.other_dietary_restrictions.trim();
+        return value === "" ||
+          NO_OTHER_DIETARY_RESTRICTION_VALUES.includes(
+            value.toLowerCase()
+          )
+          ? undefined
+          : value;
+      },
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={
+            USERS_COLUMN_LABELS.other_dietary_restrictions
+          }
+        />
+      ),
+      sortingFn: "alphanumeric",
+      sortUndefined: "last",
       cell: ({ row }) => {
         return (
-          <div className="text-left text-muted-foreground">{row.original.other_dietary_restrictions || "None"}</div>
+          <div className="text-left text-muted-foreground">
+            {row.original.other_dietary_restrictions ||
+              "None"}
+          </div>
         );
       },
     },
     {
       accessorKey: "tshirt_size",
-      header: "T-Shirt Size",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.tshirt_size}
+        />
+      ),
+      sortingFn: sortByTShirtSize,
       cell: ({ row }) => {
-        return <Badge variant="secondary">{row.original.tshirt_size}</Badge>;
+        return (
+          <Badge variant="secondary">
+            {row.original.tshirt_size}
+          </Badge>
+        );
       },
-      enableHiding: false,
     },
   ];
 
   const metadataColumns: ColumnDef<User>[] = [
     {
       accessorKey: "created_at",
-      header: ({ column }) => {
-        return (
-          <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}>
-            Joined At
-            {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
-          </Button>
-        );
-      },
+      sortingFn: "basic",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.created_at}
+        />
+      ),
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">{`${getDateFromMilliseconds(row.original.created_at)}, ${getTimeFromMilliseconds(row.original.created_at)}`}</div>
         );
       },
-      enableHiding: false,
     },
   ];
 
@@ -262,15 +430,36 @@ export const getUsersColumns = (
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel className="text-sm font-bold">Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => navigator.clipboard.writeText(row.original.id)}>
+              <DropdownMenuLabel className="text-sm font-bold">
+                Actions
+              </DropdownMenuLabel>
+              <DropdownMenuItem
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    row.original.id
+                  )
+                }
+              >
                 Copy user ID
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => navigator.clipboard.writeText(row.original.email)}>
+              <DropdownMenuItem
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    row.original.email
+                  )
+                }
+              >
                 Copy email
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onClick={() => handleOpenConfirmDeleteDialog([row.original.id])}>
+              <DropdownMenuItem
+                variant="destructive"
+                onClick={() =>
+                  handleOpenConfirmDeleteDialog([
+                    row.original.id,
+                  ])
+                }
+              >
                 Delete user
               </DropdownMenuItem>
             </DropdownMenuContent>
